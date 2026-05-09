@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Uploader Image</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="upload-container">
+        <h1><i class="fa-solid fa-upload"></i> Uploader une image</h1>
+        <form method="POST" enctype="multipart/form-data" class="upload-form"> <label for="file" class="file-label"> <i
+                    class="fa-solid fa-file-image"></i> Choisir une image </label> <input type="file" name="file"
+                id="file" required> <button type="submit" class="btn-submit"><i class="fa-solid fa-magic"></i>
+                Prédire</button> </form> {% if result %} <div class="result">
+            <h2>Résultat :</h2>
+            <p class="{{ 'accident' if result=='Accident' else 'safe' }}">{{ result }}</p> <img
+                src="{{ url_for('static', filename='uploads/' + filename) }}" alt="Image test">
+        </div> {% endif %} <a href="{{ url_for('index') }}" class="btn-back"><i class="fa-solid fa-arrow-left"></i>
+            Retour à l'accueil</a>
+    </div>
+</body>
+
+</html>

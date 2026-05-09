@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <title>Accident Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="hero">
+        <h1> <i class="fa-solid fa-car-crash" style="color:#5f8aa8;">
+
+            </i> Détection d’Accidents CCTV <i class="fa-solid fa-car-crash" style="color:#5f8aa8;"></i> </h1>
+        <p>Découvrez instantanément si une image montre un accident ou non.</p>
+        <a href="{{ url_for('upload') }}" class="btn">Uploader une image</a>
+    </div>
+
+</html>
