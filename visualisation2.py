@@ -3,15 +3,13 @@ import numpy as np
 from sklearn.metrics import classification_report, confusion_matrix
 import matplotlib.pyplot as plt
 
-# =========================
-# PARAMETERS
-# =========================
+
 img_height = 224
 img_width = 224
 batch_size = 100
 
 # =========================
-# LOAD DATASET
+# LOAD le dataset 
 # =========================
 testing_ds = tf.keras.preprocessing.image_dataset_from_directory(
     './dataset/test',
@@ -23,12 +21,12 @@ testing_ds = tf.keras.preprocessing.image_dataset_from_directory(
 class_names = testing_ds.class_names
 
 # =========================
-# LOAD MODEL 2
+# LOADer le  model 2
 # =========================
 model = tf.keras.models.load_model("accident_model_cnn.keras")
 
 # =========================
-# PREDICTIONS
+# les prEDICTIONS
 # =========================
 y_true = []
 y_pred = []
@@ -41,7 +39,7 @@ for images, labels in testing_ds:
     y_pred.extend(pred_classes)
 
 # =========================
-# METRICS
+# les METRICS
 # =========================
 print("\n=== Classification Report MODEL 2 ===")
 print(classification_report(y_true, y_pred, target_names=class_names))
@@ -51,13 +49,13 @@ print("\n=== Confusion Matrix MODEL 2 ===")
 print(cm)
 
 # =========================
-# ACCURACY
+# lACCURACY
 # =========================
 accuracy = np.mean(np.array(y_true) == np.array(y_pred))
 print("\nAccuracy MODEL 2:", round(accuracy, 2))
 
 # =========================
-# PLOT CONFUSION MATRIX
+# PLOT de la  CONFUSION MATRIX
 # =========================
 plt.figure(figsize=(5,4))
 plt.imshow(cm)

@@ -3,7 +3,6 @@ import tensorflow as tf
 import numpy as np
 from PIL import Image
 
-# Load model
 model = tf.keras.models.load_model("accident_model.keras")
 
 class_names = ["Accident", "Non Accident"]

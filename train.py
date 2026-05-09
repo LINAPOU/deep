@@ -7,7 +7,8 @@ from PIL import Image
 
 
 # =========================
-# PARAMS
+#on entraine le modele avec des groupes de 100images 
+#de taille de 224*224 
 # =========================
 batch_size = 100
 img_height = 224
@@ -38,7 +39,10 @@ validation_ds = tf.keras.preprocessing.image_dataset_from_directory(
     batch_size=batch_size
 )
 
-
+# =========================
+# donner les noms des classes accident ou normal 
+#TensorFlow attribue automatiquement les labels
+# =========================
 class_names = training_ds.class_names
 print("Classes:", class_names)
 
@@ -73,6 +77,8 @@ model = tf.keras.Sequential([
     layers.Conv2D(64, 3, activation='relu'),
     layers.GlobalAveragePooling2D(),
     layers.Dropout(0.3),
+#lache 30% DES DONNES ALEATOIREMENT PR EVITER LOVERFTTING
+
     layers.Dense(len(class_names), activation='softmax')
 ])
 

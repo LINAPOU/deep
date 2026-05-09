@@ -8,13 +8,11 @@ from sklearn.metrics import classification_report, confusion_matrix, accuracy_sc
 
 
 # =========================
-# LOAD MODEL
+# charger le  MODEL
 # =========================
 model = tf.keras.models.load_model("accident_model.keras")
 
-# =========================
-# LOAD DATA
-# =========================
+
 img_height = 224
 img_width = 224
 batch_size = 32
@@ -29,7 +27,7 @@ testing_ds = tf.keras.preprocessing.image_dataset_from_directory(
 class_names = testing_ds.class_names
 
 # =========================
-# PREDICTIONS
+# la partie des predictions
 # =========================
 y_true, y_pred = [], []
 
@@ -40,8 +38,7 @@ for images, labels in testing_ds:
     y_true.extend(labels.numpy())
     y_pred.extend(preds)
 
-# =========================
-# METRICS TEXT
+ 
 # =========================
 print("\n=== Classification Report ===")
 print(classification_report(y_true, y_pred, target_names=class_names))
@@ -53,7 +50,7 @@ print(cm)
 print("\nAccuracy :", accuracy_score(y_true, y_pred))
 
 # =========================
-# CONFUSION MATRIX GRAPH
+# ka matrice de confusion et son graphe 
 # =========================
 plt.figure(figsize=(6,5))
 sns.heatmap(cm, annot=True, fmt='d', cmap='Blues',
@@ -66,7 +63,7 @@ plt.ylabel("True")
 plt.show()
 
 # =========================
-# TEST IMAGES VISUALIZATION
+# TEST des IMAGES et leur VISUALIZATION
 # =========================
 plt.figure(figsize=(10,10))
 
